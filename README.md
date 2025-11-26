@@ -1,79 +1,159 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 Mercabaq App — React Native
 
-# Getting Started
+Mercabaq App es una aplicación móvil construida con **React Native 0.76**, diseñada para ofrecer una experiencia moderna, rápida y eficiente para usuarios móviles.  
+El proyecto está desarrollado con una arquitectura modular, navegación avanzada, persistencia global, integración con APIs externas y soporte completo para **Android** y **iOS**.
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+---
 
-## Step 1: Start the Metro Server
+## 🚀 Tecnologías principales
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+- **React Native 0.76**
+- **React 18**
+- **TypeScript 5**
+- **Redux + Redux Persist**
+- **Redux-Saga**
+- **React Navigation** (stack, drawer, bottom tabs)
+- **Axios**
+- **React Native Paper**
+- **Reanimated 3 + Gesture Handler**
+- **Async Storage**
+- **SVG Transformer**
+- **Jest** (testing)
 
-To start Metro, run the following command from the _root_ of your React Native project:
+---
+
+## 📦 Scripts disponibles
 
 ```bash
-# using npm
-npm start
-
-# OR using Yarn
-yarn start
+npm run start       # Inicia el bundler de Metro
+npm run android     # Ejecuta la app en Android
+npm run ios         # Ejecuta la app en iOS
+npm run test        # Ejecuta las pruebas
+npm run lint        # Corre el linter (ESLint)
 ```
 
-## Step 2: Start your Application
+---
 
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
-
-### For Android
+## 📁 Estructura del proyecto
 
 ```bash
-# using npm
+├── __tests__                 # Pruebas unitarias
+│   └── App.test.tsx
+├── android                   # Proyecto nativo Android
+├── ios                       # Proyecto nativo iOS
+├── src
+│   ├── assets                # Imágenes, íconos, SVG, fuentes
+│   ├── components            # Componentes reutilizables
+│   ├── containers            # Contenedores, layouts y wrappers
+│   ├── core                  # API, config, constantes, helpers
+│   ├── hooks                 # Custom hooks
+│   └── screens               # Pantallas principales
+├── App.tsx                   # Entry principal de la app
+├── index.js                  # Registro del App
+├── babel.config.js           # Config Babel
+├── metro.config.js           # Config Metro bundler
+├── react-native.config.js    # Config CLI RN
+├── jest.config.js            # Config Jest
+├── tsconfig.json             # Configuración TypeScript
+├── package.json
+└── README.md
+```
+
+---
+
+## 🔧 Instalación y configuración
+
+### 1️⃣ Clonar el repositorio
+
+```bash
+git clone https://github.com/jmnzf/mercabaq-app.git
+cd mercabaq-app
+```
+
+### 2️⃣ Instalar dependencias
+
+```bash
+npm install
+# o
+yarn install
+```
+
+### 3️⃣ Instalación nativa
+
+#### iOS:
+
+```bash
+cd ios
+pod install
+cd ..
+```
+
+#### Android:
+No requiere pasos adicionales (solo tener Android Studio configurado).
+
+---
+
+## ▶️ Ejecutar la aplicación
+
+### Android
+
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### For iOS
+### iOS
 
 ```bash
-# using npm
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
+---
 
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
+## 🧩 Arquitectura general
 
-## Step 3: Modifying your App
+El proyecto utiliza una arquitectura modular que separa UI, lógica de negocio y configuración:
 
-Now that you have successfully run the app, let's modify it.
+- **screens/** → Vistas principales  
+- **components/** → Componentes desacoplados y reutilizables  
+- **core/** → API, controladores, constantes, helpers y lógica base  
+- **hooks/** → Hooks personalizados  
+- **containers/** → Layouts y lógica de presentación  
+- **assets/** → Imágenes, íconos y recursos  
 
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
+---
 
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
+## 🛠️ Calidad y herramientas
 
-## Congratulations! :tada:
+- **ESLint + Prettier**  
+- **Jest** para pruebas  
+- **Redux-Saga** para manejo de side-effects  
+- Tipado estricto con **TypeScript**
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## 📌 Roadmap / TODO
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
+- [ ] Implementar autenticación real con API
+- [ ] Añadir sistema de notificaciones push
+- [ ] Mejorar arquitectura de navegación
+- [ ] Crear documentación interna de componentes
+- [ ] Agregar CI/CD para builds automáticos
 
-# Troubleshooting
+---
 
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🤝 Contribuir
 
-# Learn More
+1. Crear rama desde `main`  
+2. Realizar cambios  
+3. Crear Pull Request  
+4. Pasar revisión  
+5. Merge a main  
 
-To learn more about React Native, take a look at the following resources:
+---
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 📄 Licencia
+
+**Desarrollado por:** Webtic Dev SAS  
+**Propietario del proyecto:** Alcaldía de Barranquilla  
+
+Este software es propietario y su uso o distribución está restringido según los términos acordados con la Alcaldía de Barranquilla.
