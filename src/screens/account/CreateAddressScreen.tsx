@@ -1,5 +1,5 @@
-import React, { useCallback, useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import uuid from 'react-uuid';
 //
@@ -7,7 +7,7 @@ import { theme } from '@theme';
 import { StackParams } from '@core/navigation';
 import { useForm } from '@hooks/useForm';
 import { validateForm } from '@core/auth/formValidator';
-import { useDispatch } from 'react-redux';
+import { shallowEqual, useDispatch, useSelector } from 'react-redux';
 import { showAlert } from '@core/root-store/actions/util.action';
 import { AppBar } from '@components/AppBar';
 
@@ -15,14 +15,17 @@ import ButtonSubmit from '@components/form/ButtonSubmit';
 import apiHelpers from '@core/auth/apiHelpers';
 import { AddressesRequest } from '@core/interfaces/address.interfaces';
 import { FormAddress } from '@components/layout/addresses/FormAddress';
+import { ReduxState } from '@core/interfaces/redux.interfaces';
 
-interface Props extends NativeStackScreenProps<StackParams> {}
+interface Props extends NativeStackScreenProps<StackParams> { }
 
 export const CreateAddressScreen = (props: Props) => {
     // REDUX - DISPACH ACTION.
     const dispatch = useDispatch();
 
     const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
+
 
     const { onChange, setFormdata, form } = useForm({
         ciudad: '',
@@ -32,7 +35,8 @@ export const CreateAddressScreen = (props: Props) => {
         addressNumber: '',
         firstNumber: '',
         secondNumber: '',
-        complement: ''
+        complement: '',
+        isNegocio: false
     });
     const [errorText, setErrorText] = useState({
         ciudad: '',
@@ -58,6 +62,7 @@ export const CreateAddressScreen = (props: Props) => {
             firstNumber: { required: true },
             secondNumber: { required: true },
             complement: { required: true },
+            isNegocio: { required: true },
         });
         //
         if (validator.valid) {
@@ -69,6 +74,7 @@ export const CreateAddressScreen = (props: Props) => {
                 pais: 'CO',
                 codigoPostal: '',
                 isPrincipal: false,
+                isNegocio: form.isNegocio,
                 estado: true
             }
             // LOANDING
@@ -76,11 +82,11 @@ export const CreateAddressScreen = (props: Props) => {
             try {
                 const { data: { error, message } } = await apiHelpers.post<AddressesRequest>('dir/create', params);
                 // MENSAJE PARA EL CLIENTE
-                dispatch(showAlert({show: true, message: message}));
+                dispatch(showAlert({ show: true, message: message }));
                 // LOANDING
                 setIsSubmitting(false);
                 // VALIDAR 
-                if ( !error ) {
+                if (!error) {
                     // RESET DATA
                     reset();
                     // RETORNAR A LA VISTA
@@ -90,10 +96,10 @@ export const CreateAddressScreen = (props: Props) => {
                 // VALIDAR SI SE OBTIENE LA RESPUESTA.
                 if (error && error.data && error.data.message) {
                     // MENSAGE DE LA PETICION
-                    dispatch(showAlert({show: true, message: error.data.message}));
+                    dispatch(showAlert({ show: true, message: error.data.message }));
                 } else {
                     // MENSAJE POR DEFECTO
-                    dispatch(showAlert({show: true, message: 'Lo sentimos, pero no pudimos completar la creación de la dirección en este momento. Por favor, verifica tus datos e intenta nuevamente.'}));
+                    dispatch(showAlert({ show: true, message: 'Lo sentimos, pero no pudimos completar la creación de la dirección en este momento. Por favor, verifica tus datos e intenta nuevamente.' }));
                 }
                 setIsSubmitting(false);
                 console.error(error);
@@ -120,7 +126,7 @@ export const CreateAddressScreen = (props: Props) => {
 
     return (
         <View style={styles.container}>
-            <AppBar 
+            <AppBar
                 title={'Agregar Dirección'}
                 navigation={props.navigation}
                 fromPage={'addresses'}
@@ -138,7 +144,7 @@ export const CreateAddressScreen = (props: Props) => {
                         {/** FORMULARIO */}
                         <FormAddress form={form} errorText={errorText} onChange={onChange} />
                         {/** BUTTONS */}
-                        <View style={{paddingHorizontal: 8, marginBottom: 10, alignSelf: 'center'}}>
+                        <View style={{ paddingHorizontal: 8, marginBottom: 10, alignSelf: 'center' }}>
                             {/* BUTTON SUBMIT */}
                             <ButtonSubmit mode="contained" loading={isSubmitting} disabled={isSubmitting} onPress={onCreate}>{'Guardar Dirección'}</ButtonSubmit>
                         </View>

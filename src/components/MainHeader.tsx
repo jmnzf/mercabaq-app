@@ -21,7 +21,7 @@ export const MainHeader = ({ navigation, route }: any) => {
         cartProd: cart.items,
         filterCat: filter
     }), shallowEqual);
-    
+
     const [searchQuery, setSearchQuery] = useState<string>('');
 
     /**
@@ -39,7 +39,7 @@ export const MainHeader = ({ navigation, route }: any) => {
             }
         }
     }, [route.name, searchQuery]);
-    
+
     /**
      * 
      */
@@ -50,15 +50,15 @@ export const MainHeader = ({ navigation, route }: any) => {
             setSearchQuery('');
         }
     }, [filterCat]);
-  
+
     return (
         <View style={styles.constainer}>
             <Appbar.Header style={styles.header}>
-                <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                    <View style={{width: '60%'}}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ width: '60%' }}>
                         <LogoAlcaldia width="100%" height="100%" fill={theme.colors.surface} />
                     </View>
-                    <View style={{alignItems: 'flex-end', flex: 1 }}>
+                    <View style={{ alignItems: 'flex-end', flex: 1 }}>
                         <TouchableOpacity
                             onPress={() => navigation.navigate('shoppingcart')}
                             style={{
@@ -71,8 +71,8 @@ export const MainHeader = ({ navigation, route }: any) => {
                                 justifyContent: 'center'
                             }}
                         >
-                            <Badge style={{position: 'absolute', backgroundColor: theme.colors.custom_green, top: -6, fontFamily: Fonts.ManropeBold, fontSize: 10}}>{Object.keys(cartProd).length}</Badge>
-                            <IconFeather name={'shopping-cart'} size={23} color={theme.colors.surface}/>
+                            <Badge style={{ position: 'absolute', backgroundColor: theme.colors.custom_green, top: -6, fontFamily: Fonts.ManropeBold, fontSize: 10 }}>{Object.keys(cartProd).length}</Badge>
+                            <IconFeather name={'shopping-cart'} size={23} color={theme.colors.surface} />
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -100,7 +100,7 @@ export const MainHeader = ({ navigation, route }: any) => {
         </View>
     );
 };
-  
+
 const styles = StyleSheet.create({
     constainer: {
         backgroundColor: theme.colors.custom_blue,

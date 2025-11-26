@@ -6,6 +6,7 @@ import { Provider } from 'react-redux';
 import { persistStore } from 'redux-persist';
 import { PersistGate } from 'redux-persist/integration/react';
 import { NavigationContainer, NavigationContainerRef, ParamListBase, useNavigationContainerRef } from '@react-navigation/native';
+import { navigationRef2 } from './src/core/navigation/NavigationService';
 
 import store from '@rootStore/store';
 import RootStackScreen from '@screens/index';
@@ -33,7 +34,7 @@ const App = (): React.JSX.Element => {
         <Provider store={store}>            
             <PersistGate loading={null} persistor={persistor}>
                 <PaperProvider theme={theme}>
-                    <NavigationContainer>
+                    <NavigationContainer ref={navigationRef2}>
                         <RootStackScreen navigate={navigate} />
                     </NavigationContainer>
                 </PaperProvider >

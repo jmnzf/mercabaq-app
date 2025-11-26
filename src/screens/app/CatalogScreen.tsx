@@ -78,6 +78,8 @@ export const CatalogScreen = (props: Props) => {
                     productsReqRef.current = c;
                 })
             });
+            console.log('PRODUCTS FILTER: ', filters);
+            console.log('PRODUCTS DATA: ', data);
             // OBTENER LISTADO DE PRODUCTOS EN MEMORIA. 
             const state = productsState;
             // ASIGNACIÓN DE DATOS.
@@ -135,15 +137,24 @@ export const CatalogScreen = (props: Props) => {
      * @param value 
      * @param field 
      */
+    // const onChangeFilter = (field: string, value: any) => {
+    //     // 
+    //     onFilters((filters) => ({
+    //         ...filters,
+    //         [field]: value,
+    //         page: 1 // POR DEFECTO - CUALQUIER CAMBIO EN EL FILTRO SE DEVUELVE A LA PAGINA 1
+    //     }));
+    // }
+
+
     const onChangeFilter = (field: string, value: any) => {
-        // 
         onFilters((filters) => ({
             ...filters,
             [field]: value,
-            page: 1 // POR DEFECTO - CUALQUIER CAMBIO EN EL FILTRO SE DEVUELVE A LA PAGINA 1
+            page: 1 // cualquier cambio vuelve a página 1
         }));
     }
-
+    
     /**
      * OBTENER LISTADO DE PRODUCTOS.
      */
@@ -152,9 +163,31 @@ export const CatalogScreen = (props: Props) => {
     /**
      * FILTRO BUSQUEDA Y CATEGORIA
      */
+    // useEffect(() => {
+    //     onChangeFilter('filtro', filterCat.search);
+    //     onChangeFilter('categorias', (filterCat.category) ? [filterCat.category] : []);
+    // }, [filterCat]);
+
+    
     useEffect(() => {
-        onChangeFilter('filtro', filterCat.search);
-        onChangeFilter('categorias', (filterCat.category) ? [filterCat.category] : []);
+        // Si viene búsqueda, aplico filtro y limpio categorias para que no quede "pegada"
+        if (filterCat.search) {
+            onFilters(prev => ({
+                ...prev,
+                filtro: filterCat.search,
+                categorias: [],        // limpiamos categorías cuando se busca
+                page: 1
+            }));
+            return;
+        }
+    
+        // Si no hay búsqueda, aplico la categoría (si existe) y también reseteo página
+        onFilters(prev => ({
+            ...prev,
+            filtro: '',
+            categorias: filterCat.category ? [filterCat.category] : [],
+            page: 1
+        }));
     }, [filterCat]);
 
     /**

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Text } from 'react-native-paper';
 import { StyleSheet, View } from 'react-native';
 import { Props } from '@core/interfaces/products.interfaces';
@@ -7,8 +7,20 @@ import TextInput from '@components/form/TextInput';
 import ComboBox from '@components/form/ComboBox';
 import { theme } from '@core/theme';
 import { Fonts } from '@core/constants/fontsContans';
+import { shallowEqual, useSelector } from 'react-redux';
+import { ReduxState } from '@core/interfaces/redux.interfaces';
 
 export const FormAddress = <T extends Record<any, any>>({ form, errorText, onChange }: Props<T>) => {
+
+    const { user } = useSelector(({ auth }: ReduxState) => ({
+        user: auth.user
+    }), shallowEqual);
+
+    useEffect (() => {
+        // PRESET DATA IF USER HAS INFO
+        console.log('dataUsuer', user)
+    }, [user]);
+
     return (
         <View style={styles.container}>
             <View>
@@ -17,7 +29,7 @@ export const FormAddress = <T extends Record<any, any>>({ form, errorText, onCha
             <ComboBox
                 label={'Departamento'}
                 value={form.departamento}
-                remote={true} 
+                remote={true}
                 dataUrl={'local/get'}
                 objId={'codigoDepto'}
                 objLabel={'nombreDepto'}
@@ -27,7 +39,7 @@ export const FormAddress = <T extends Record<any, any>>({ form, errorText, onCha
             <ComboBox
                 label={'Ciudad'}
                 value={form.ciudad}
-                remote={true} 
+                remote={true}
                 dataUrl={`local/get/${form.departamento}`}
                 additionalParams={{ department_id: form.departamento }}
                 objId={'codigoCiudad'}
@@ -53,8 +65,8 @@ export const FormAddress = <T extends Record<any, any>>({ form, errorText, onCha
                 onChangeText={(value) => onChange(value, 'address')}
                 errorText={errorText.address}
             />
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                <TextInput 
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <TextInput
                     placeholder={'00'}
                     textColor={theme.colors.custom_blue}
                     contentStyle={{
@@ -68,8 +80,8 @@ export const FormAddress = <T extends Record<any, any>>({ form, errorText, onCha
                     onChangeText={(value) => onChange(value, 'addressNumber')}
                     error={errorText.addressNumber !== ''}
                 />
-                <Text style={{fontSize: 16, fontFamily: Fonts.DMSansSemiBold, color: theme.colors.custom_blue, marginHorizontal: 10}}>#</Text>
-                <TextInput 
+                <Text style={{ fontSize: 16, fontFamily: Fonts.DMSansSemiBold, color: theme.colors.custom_blue, marginHorizontal: 10 }}>#</Text>
+                <TextInput
                     placeholder={'00'}
                     textColor={theme.colors.custom_blue}
                     contentStyle={{
@@ -83,8 +95,8 @@ export const FormAddress = <T extends Record<any, any>>({ form, errorText, onCha
                     onChangeText={(value) => onChange(value, 'firstNumber')}
                     error={errorText.firstNumber !== ''}
                 />
-                <Text style={{fontSize: 16, fontFamily: Fonts.DMSansSemiBold, color: theme.colors.custom_blue, marginHorizontal: 10}}>-</Text>
-                <TextInput 
+                <Text style={{ fontSize: 16, fontFamily: Fonts.DMSansSemiBold, color: theme.colors.custom_blue, marginHorizontal: 10 }}>-</Text>
+                <TextInput
                     placeholder={'00'}
                     textColor={theme.colors.custom_blue}
                     contentStyle={{
@@ -98,6 +110,9 @@ export const FormAddress = <T extends Record<any, any>>({ form, errorText, onCha
                     onChangeText={(value) => onChange(value, 'secondNumber')}
                     error={errorText.secondNumber !== ''}
                 />
+
+
+
             </View>
             <TextInput
                 label={'Complemento'}
@@ -107,6 +122,24 @@ export const FormAddress = <T extends Record<any, any>>({ form, errorText, onCha
                 error={errorText.complement !== ''}
                 errorText={errorText.complement}
             />
+            {user.rol == 2 &&
+
+                <ComboBox
+                    label="¿Es negocio?"
+                    value={typeof form.isNegocio === 'boolean' ? form.isNegocio : null}
+                    remote={false}
+                    dataUrl={''}
+                    staticData={[
+                        { value: true, label: "Si" },
+                        { value: false, label: "No" },
+                    ]}
+                    onChangeText={(value) => {
+                        // asegurarnos que sea boolean (por si el ComboBox devuelve strings)
+                        const booleanValue = value === true || value === 'true' || String(value) === 'true';
+                        onChange(booleanValue, 'isNegocio');
+                    }}
+                    errorText={errorText.isNegocio}
+                />}
         </View>
     );
 };

@@ -67,7 +67,7 @@ export const ImageProduct = ({ product, handlePress, update = false }: Props) =>
                 
                 const options = {
                     method: 'POST',
-                    url: 'https://jointerp.com:12098/api/v1/proimg/save',
+                    url: 'https://apinod.jointerp.com/api/v2/proimg/save',
                     headers: {
                         'Content-Type': 'multipart/form-data',
                         Authorization: `Bearer ${MERCABAQ_TOKEN_API}`

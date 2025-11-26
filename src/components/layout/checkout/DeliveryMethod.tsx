@@ -41,7 +41,8 @@ export const DeliveryMethod = <T extends Record<string, string>>({ data, onChang
         addressNumber: '',
         firstNumber: '',
         secondNumber: '',
-        complement: ''
+        complement: '', 
+        isNegocio: false
     });
     const [errorText, setErrorText] = useState({
         ciudad: '',
@@ -51,7 +52,8 @@ export const DeliveryMethod = <T extends Record<string, string>>({ data, onChang
         addressNumber: '',
         firstNumber: '',
         secondNumber: '',
-        complement: ''
+        complement: '',
+        isNegocio: false
     });
 
     /**
@@ -119,6 +121,7 @@ export const DeliveryMethod = <T extends Record<string, string>>({ data, onChang
             firstNumber: { required: true },
             secondNumber: { required: true },
             complement: { required: true },
+            isNegocio: { required: true },
         });
         //
         if (validator.valid) {
@@ -130,7 +133,8 @@ export const DeliveryMethod = <T extends Record<string, string>>({ data, onChang
                 pais: 'CO',
                 codigoPostal: '',
                 isPrincipal: false,
-                estado: true
+                estado: true,
+                isNegocio: form.isNegocio,
             }
             // LOANDING
             setIsSubmitting(true);

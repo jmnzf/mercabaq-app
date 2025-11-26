@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, View} from 'react-native';
+import { SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { List, Text } from 'react-native-paper';
 import uuid from 'react-uuid';
@@ -21,7 +21,7 @@ import { FormProduct } from '@components/layout/my-business/FormProduct';
 import ButtonSubmit from '@components/form/ButtonSubmit';
 import apiHelpers from '@core/auth/apiHelpers';
 
-interface Props extends NativeStackScreenProps<StackParams> {}
+interface Props extends NativeStackScreenProps<StackParams> { }
 
 export const CreateProductScreen = (props: Props) => {
     // REDUX - DISPACH ACTION.
@@ -72,7 +72,7 @@ export const CreateProductScreen = (props: Props) => {
         descripcion: '',
         um: '',
         freeShipping: '',
-        status:'',
+        status: '',
         stock: '',
         price: '',
         rating: '',
@@ -101,9 +101,9 @@ export const CreateProductScreen = (props: Props) => {
             try {
                 const { data: { data, error, message } } = await apiHelpers.post<ProductCreateResponse>('producto/create', form);
                 // VALIDAR 
-                if ( error ) {
+                if (error) {
                     // MENSAJE PARA EL CLIENTE
-                    dispatch(showAlert({show: true, message: message}))
+                    dispatch(showAlert({ show: true, message: message }))
                 } else {
                     // ADICIONAR DATA.
                     setProduct(data);
@@ -115,10 +115,10 @@ export const CreateProductScreen = (props: Props) => {
                 // VALIDAR SI SE OBTIENE LA RESPUESTA.
                 if (error && error.data && error.data.message) {
                     // MENSAGE DE LA PETICION
-                    dispatch(showAlert({show: true, message: error.data.message}));
+                    dispatch(showAlert({ show: true, message: error.data.message }));
                 } else {
                     // MENSAJE POR DEFECTO
-                    dispatch(showAlert({show: true, message: 'Lo sentimos, pero no pudimos completar la creación de su producto en este momento. Por favor, verifica tus datos e intenta nuevamente.'}));
+                    dispatch(showAlert({ show: true, message: 'Lo sentimos, pero no pudimos completar la creación de su producto en este momento. Por favor, verifica tus datos e intenta nuevamente.' }));
                 }
                 setIsSubmitting(false);
                 console.error(error.data);
@@ -148,11 +148,11 @@ export const CreateProductScreen = (props: Props) => {
         });
         handlePress('info');
     }
-    
+
     /**
      * 
      */
-    useEffect(() => { 
+    useEffect(() => {
         setExpandedId('info');
         setExpanded((prev) => ({
             ...prev,
@@ -162,23 +162,23 @@ export const CreateProductScreen = (props: Props) => {
 
     return (
         <View style={styles.container}>
-            <AppBar 
+            <AppBar
                 title={'Crear Producto'}
                 navigation={props.navigation}
             />
             <SafeAreaView style={styles.container}>
                 <ScrollView
-                    key={uuid()}
                     nestedScrollEnabled
                     keyboardDismissMode="on-drag"
-                    keyboardShouldPersistTaps="handled"
+                    keyboardShouldPersistTaps="always"
                     contentInsetAdjustmentBehavior="automatic"
                     contentContainerStyle={{ flexGrow: 1, paddingBottom: 20 }}
                 >
+
                     <View style={styles.body}>
                         <List.AccordionGroup
                             expandedId={expandedId}
-                            // onAccordionPress={handlePress}
+                        // onAccordionPress={handlePress}
                         >
                             <List.Accordion
                                 id={'info'}
@@ -186,7 +186,7 @@ export const CreateProductScreen = (props: Props) => {
                                 titleStyle={styles.listTitle}
                                 rippleColor={'transparent'}
                                 left={(props) => (
-                                    <View {...props} style={[styles.listItem, dynamicListItemStyle('info') ]}>
+                                    <View {...props} style={[styles.listItem, dynamicListItemStyle('info')]}>
                                         <Text {...props} style={styles.listItemText}>1</Text>
                                     </View>
                                 )}
@@ -195,27 +195,27 @@ export const CreateProductScreen = (props: Props) => {
                                     dynamicBodyItemStyle('info')
                                 ]}
                                 theme={{ colors: { ...theme.colors, background: 'transparent' } }}
-                            > 
+                            >
                                 <View style={styles.itemBody}>
                                     {/** FORMULARIO */}
                                     <FormProduct form={form} errorText={errorText} onChange={onChange} />
                                     {/** BUTTONS */}
-                                    <View style={{paddingHorizontal: 8, marginBottom: 10, alignSelf: 'center'}}>
+                                    <View style={{ paddingHorizontal: 8, marginBottom: 10, alignSelf: 'center' }}>
                                         {/* BUTTON SUBMIT */}
                                         <ButtonSubmit mode="contained" loading={isSubmitting} disabled={isSubmitting} onPress={onCreate}>{'Guardar cambios'}</ButtonSubmit>
                                     </View>
                                 </View>
                             </List.Accordion>
-                                                            
+
                             <View style={styles.itemDivider} />
-                            
+
                             <List.Accordion
                                 id={'documents'}
                                 title="Imagenes"
                                 titleStyle={styles.listTitle}
                                 rippleColor={'transparent'}
                                 left={(props) => (
-                                    <View {...props} style={[styles.listItem, dynamicListItemStyle('documents') ]}>
+                                    <View {...props} style={[styles.listItem, dynamicListItemStyle('documents')]}>
                                         <Text {...props} style={styles.listItemText}>2</Text>
                                     </View>
                                 )}
@@ -236,7 +236,7 @@ export const CreateProductScreen = (props: Props) => {
                                 titleStyle={styles.listTitle}
                                 rippleColor={'transparent'}
                                 left={(props) => (
-                                    <View {...props} style={[styles.listItem, dynamicListItemStyle('mainimage') ]}>
+                                    <View {...props} style={[styles.listItem, dynamicListItemStyle('mainimage')]}>
                                         <Text {...props} style={styles.listItemText}>2</Text>
                                     </View>
                                 )}

@@ -49,6 +49,10 @@ const SearchInput = (props: Props) => (
                 />
             </View>
         )}
+        // 👉 Ejecutar props.onClearPress cuando se presione la lupa del teclado
+        onSubmitEditing={() => {
+            if (props.onIconPress) props.onIconPress();
+        }}
     />
 );
 

@@ -18,24 +18,68 @@ const handleLogout = () => {
 // 
 const apiHelpers: AxiosInstance = axios.create();
 
+// apiHelpers.interceptors.request.use(
+//     async (config: AxiosRequestConfig) => {
+//         // OBTENER TOKEN - VALOR POR DEFECTO NULL
+//         const MERCABAQ_TOKEN_API = await AsyncStorage.getItem(MERCABAQ_TOKEN_SESSION);
+//         // ASIGNAR BASE URL CONFIGURADA.
+//         config.baseURL = `https://apinod.jointerp.com/api/v2/`;
+//         // VALIDAR CABECERA Y TOKEN.
+//         if (config && MERCABAQ_TOKEN_API) {
+//             // ASIGNAR TOKEN.
+//             config.headers = {
+//                 Authorization: `Bearer ${MERCABAQ_TOKEN_API}`
+//             };
+//         }
+//         // 
+//         return config as InternalAxiosRequestConfig;
+//     }
+// );
+
+
+// ... tus imports
+// (mantén los imports que ya tienes)
+
 apiHelpers.interceptors.request.use(
     async (config: AxiosRequestConfig) => {
-        // OBTENER TOKEN - VALOR POR DEFECTO NULL
-        const MERCABAQ_TOKEN_API = await AsyncStorage.getItem(MERCABAQ_TOKEN_SESSION);
-        // ASIGNAR BASE URL CONFIGURADA.
-        config.baseURL = `https://apinod.jointerp.com/api/v2/`;
-        // VALIDAR CABECERA Y TOKEN.
-        if (config && MERCABAQ_TOKEN_API) {
-            // ASIGNAR TOKEN.
-            config.headers = {
-                Authorization: `Bearer ${MERCABAQ_TOKEN_API}`
-            };
+      const MERCABAQ_TOKEN_API = await AsyncStorage.getItem(MERCABAQ_TOKEN_SESSION);
+      config.baseURL = `https://apinod.jointerp.com/api/v2/`;
+  
+      if (config && MERCABAQ_TOKEN_API) {
+        config.headers = {
+          ...config.headers,
+          Authorization: `Bearer ${MERCABAQ_TOKEN_API}`
+        };
+      }
+  
+      // --- LOG de la petición (solo en dev) ---
+      try {
+        if (typeof __DEV__ !== 'undefined' ? __DEV__ : process.env.NODE_ENV !== 'production') {
+          // clonamos headers y enmascaramos Authorization
+          const safeHeaders = { ...(config.headers as Record<string, any>) };
+          if (safeHeaders.Authorization) safeHeaders.Authorization = 'Bearer *****';
+  
+          const requestLog = {
+            method: config.method,
+            baseURL: config.baseURL,
+            url: config.url,
+            fullUrl: `${config.baseURL || ''}${config.url || ''}`,
+            params: config.params,
+            data: config.data,
+            headers: safeHeaders,
+          };
+  
+          // console.log('API REQUEST →', JSON.stringify(requestLog, null, 2));
         }
-        // 
-        return config as InternalAxiosRequestConfig;
+      } catch (e) {
+        console.log('Error al loguear request:', e);
+      }
+  
+      return config as InternalAxiosRequestConfig;
     }
-);
+  );
 
+  
 apiHelpers.interceptors.response.use((response) =>  {
     // Any status code that lie within the range of 2xx cause this function to trigger
     // console.log(response)

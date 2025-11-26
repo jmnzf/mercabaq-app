@@ -17,7 +17,7 @@ type Props = {
     remote: boolean;
     onChangeText: (value: any) => void;
     multiple?: boolean;
-    staticData?: Array<ItemType<string>>;
+    staticData?: Array<ItemType<any>>;
     additionalParams?: any
     errorText?: string;
     returnObj?: boolean; // DEFAULT False - SI ESTA EN True RETORNAR EL OBJETO COMPLETO DE LA OPCION SELECCIONADA.

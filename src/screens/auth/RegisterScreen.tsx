@@ -17,6 +17,7 @@ import ButtonCustom from '@components/form/ButtonCustom';
 import DividerWithText from '@components/utils/DividerWithText';
 import CheckboxInput from '@components/form/CheckboxInput';
 import ComboBox from '@components/form/ComboBox';
+import { showAlert } from '@core/root-store/actions/util.action';
 
 const RegisterScreen = ({ navigation }: any) => {
     // REDUX - DISPACH ACTION.
@@ -25,7 +26,7 @@ const RegisterScreen = ({ navigation }: any) => {
     const { isSubmitting } = useSelector(({ auth }: ReduxState) => ({
         isSubmitting: auth.loanding
     }), shallowEqual);
-    
+
     const [secureText, setSecureText] = useState<boolean>(true);
     const { onChange, form } = useForm({
         name: '',
@@ -45,6 +46,9 @@ const RegisterScreen = ({ navigation }: any) => {
         password: '',
         rol: ''
     });
+
+    const [isChecked, setIsChecked] = useState<boolean>(false);
+    const [termsError, setTermsError] = useState<string>('');
     /**
      *
      */
@@ -58,10 +62,19 @@ const RegisterScreen = ({ navigation }: any) => {
             tipoDocumento: { required: true },
             documento: { required: true }
         });
+
+        // Valida T&C antes de enviar
+        if (!isChecked) {
+            setTermsError('Debes aceptar los términos y condiciones para continuar.');
+        } else {
+            setTermsError('');
+        }
+
         //
-        if (validator.valid) {
+        if (validator.valid && isChecked) {
             // SIGNUP
             dispatch(signUpEmail({ ...form }));
+
         } else {
             setErrorText(validator.newErrorText);
         }
@@ -122,7 +135,7 @@ const RegisterScreen = ({ navigation }: any) => {
                         <ComboBox
                             label={'Tipo de documento'}
                             value={form.tipoDocumento}
-                            remote={true} 
+                            remote={true}
                             dataUrl={'tipodoc/get'}
                             objLabel={'nombre'}
                             onChangeText={(value) => onChange(value, 'tipoDocumento')}
@@ -168,23 +181,34 @@ const RegisterScreen = ({ navigation }: any) => {
                             errorText={errorText.password}
                         />
                         <View style={styles.termsCondition}>
-                            <CheckboxInput isChecked={false} style={styles.termsConditionText}>
-                                Acepto los <Text style={{...styles.termsConditionText, color: theme.colors.custom_green_dark}}>{'términos y condiciones'}</Text>
+                            <CheckboxInput
+                                isChecked={isChecked}
+                                onPress={(checked) => setIsChecked(checked)}  // <- ahora sí recibe newChecked
+                                style={styles.termsConditionText}
+                            >
+                                Acepto los <Text style={{ ...styles.termsConditionText, color: theme.colors.custom_green_dark }}>{'términos y condiciones'}</Text>
                             </CheckboxInput>
+                            {!!termsError && (
+                                <Text style={styles.termsErrorText}>
+                                    {termsError}
+                                </Text>
+                            )}
                         </View>
                         {/* BUTTON SUBMIT */}
-                        <ButtonSubmit mode="contained" loading={isSubmitting} disabled={isSubmitting} onPress={onSignUp}>{'Crear cuenta'}</ButtonSubmit>
+                        <ButtonSubmit mode="contained" loading={isSubmitting}
+                            disabled={isSubmitting || !isChecked}
+                            onPress={onSignUp}>{'Crear cuenta'}</ButtonSubmit>
 
                         <TouchableOpacity
                             style={styles.login}
                             onPress={() => navigation.navigate('login')}
                         >
-                            <Text style={styles.loginText}>¿Ya tienes una cuenta? <Text style={{...styles.loginText, textDecorationLine: 'underline', color: theme.colors.custom_green_dark}}>Inicia sesión</Text></Text>
+                            <Text style={styles.loginText}>¿Ya tienes una cuenta? <Text style={{ ...styles.loginText, textDecorationLine: 'underline', color: theme.colors.custom_green_dark }}>Inicia sesión</Text></Text>
                         </TouchableOpacity>
                     </View>
                 </KeyboardAvoidingView>
             </KeyboardAwareScrollView>
-        </Provider>
+        </Provider >
     );
 };
 
@@ -223,10 +247,10 @@ const styles = StyleSheet.create({
         alignSelf: 'center'
     },
     /** ---- FORGET PASSWORD ---- */
-    termsCondition: {        
+    termsCondition: {
         marginVertical: 8
     },
-    termsConditionText: {        
+    termsConditionText: {
         color: theme.colors.custom_blue,
         fontFamily: Fonts.ManropeMedium,
         fontSize: 16
@@ -240,7 +264,12 @@ const styles = StyleSheet.create({
         color: theme.colors.custom_grey,
         fontSize: 16,
         fontFamily: Fonts.DMSansSemiBold
-    }
+    }, termsErrorText: {
+        marginTop: 6,
+        fontSize: 14,
+        fontFamily: Fonts.ManropeMedium,
+        color: '#B00020' // tono error (puedes usar theme.colors.error si lo tienes)
+    },
 });
 
 export default RegisterScreen;
